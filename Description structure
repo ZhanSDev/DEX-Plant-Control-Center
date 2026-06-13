@@ -1,0 +1,159 @@
+About the project
+DEX Factory is a discrete event simulation of an automobile factory that simulates the full production cycle: from car assembly to sale in dealerships around the world. All metrics are displayed in a live web dashboard with real-time updates.
+The project is written in pure Python without third—party simulation frameworks (such as SimPy or AnyLogic) - the simulation logic is implemented from scratch.
+-----------------------------------------------------------------------------------
+Opportunities
+
+Live simulation — ticks are updated automatically, data is saved in JSON and instantly displayed in the UI.
+Full production pipeline: Assembly → Parts control → Quality Control → Warehouse → Delivery → Car dealerships
+in 7 countries, 7 dealerships: Kazakhstan, Russia, China, Germany, France, USA, Japan
+Logistics route graph — weighted shipping between countries (time + cost)
+Economics: component costs, salary fund, income through channels (dealers/contracts)
+Personnel and equipment: 6 manufacturing sectors, CNC machines, welding/assembly/painting robots
+Quality control: % passing QC, marriage, disposal, refunds
+Design themes: dark and light
+Setting the speed: Simulation step from 1 sec to 24 hours, acceleration up to ×20
+
+-----------------------------------------------------------------------------------
+
+The structure
+of the dex-factory project
+
+. app.py # Streamlit web application (dashboard)
+├── simulation.py # Simulation core (classes Car, Dealer, DEXFactorySimulation)
+├── data_generator.py # Generating and saving data in JSON
+├── For startup.py # Hints for launching from the terminal
+│
+├── ui/
+│ └── styles.css # Custom CSS styles (dark/light themes)
+│
+└── data/                   # Automatically created at startup
+    ├── monitoring.json # Current production status
+    ├── analytics.json # Historical trends for charts
+─── tables.json # Tables by country and dealer
+    ├── factory.json # Factory data (personnel, machines, robots)
+    ├── history.json # Full history of ticks
+└── sim_state.json # Saved simulation state
+
+-----------------------------------------------------------------------------------
+
+Interface — 4 tabs
+
+📊 Monitoring
+
+Live KPIs and progress bars:
+
+Production: quantity per assembly, total produced, average assembly time
+Quality: %QC-pass of parts and finished cars, defects, disposal, returns
+Warehouse and delivery: in stock, shipped, on the way, at car dealerships
+Economics: total costs, parts costs, dealer and contract income
+
+
+📈 Charts
+
+Interactive Plotly-graphs (zoom wheel):
+
+Dynamics of production and sales
+Demand trends
+Logistics flows (warehouse → transport → car dealerships)
+Quality vs Release
+Country delivery (barchart)
+Revenue dynamics by channel (stacked chart)
+
+
+Logistics and countries
+
+Table of orders and purchases by country
+Shares of orders and sales (%)
+Table of delivery and workload of car dealerships
+Summary of the plant's output
+Table 7 dealerships
+
+🏭 Factory
+
+Staff metrics: number, activity, hours worked, salary fund
+Weekly issue by day
+Working sectors with salaries
+Loading of CNC machines and assembly lines
+Robot loading (welding, assembly, painting, palletizing, QC)
+
+-----------------------------------------------------------------------------------
+Simulation Architecture
+simulation.py
+├── Car — the life cycle of one car (stages, route, cost)
+├── Dealer — dealership (warehouse, demand, sales, orders)
+└── DEXFactorySimulation
+    ├── update() — one tick of the simulation
+    get_data() — snapshot of the entire status
+    set_speed() — process speed multiplier
+
+data_generator.py
+└── DEXDataGenerator
+    step(n) — makes n ticks and exports the data.
+    └── export() — saves 5 JSON files + simulation status
+
+app.py (Streamlit)
+├── Sidebar: Controls (start/pause, step, acceleration, theme)
+4 tabs with KPIs, graphs, tables, and factory data
+
+
+Simulation Parameters:
+
+TICK_TO_HOURS = 2.5 — one tick = 2.5 hours of real time
+PARTS_PER_CAR = 8500 — parts per car
+PART_COST_USD = 12.5 — base cost of one part
+Assembly time: 7-17 ticks (random)
+QC checks: stochastic, with rejection and disposal
+Logistic graph: weighted edges (time, cost of route)
+
+-----------------------------------------------------------------------------------
+Installation and launch
+
+Create a virtual environment
+
+python -m venv .venv
+
+# Windows
+.\.venv\Scripts\Activate.ps1
+
+# Linux / macOS
+source .venv/bin/activate
+
+-----------------------------------------------------------------------------------
+DependenciesDependencies
+
+Destination                                                   Package
+streamlit                                                     Web interface and reactive rendering
+plotly                                                        Interactive Charts
+pandas                                                        Processing of tabular data
+pathlib, json, random, collections                            Python Standard Library
+
+-----------------------------------------------------------------------------------
+Possible improvements
+Exporting history to CSV / Excel
+Notifications for critical indicators (defective > X%, warehouse empty)
+Multiple scenarios (supply crisis, increased demand)
+REST API for external simulation management
+Deployment to Streamlit Cloud
+
+-----------------------------------------------------------------------------------
+
+MIT License — free use and modification.
+
+----------------------------------------------------------------------------------
+Author
+ZhanSDev 
+Software Engineering student
+GitHub: https://github.com/ZhanSDev
+
+
+
+
+
+
+
+
+
+
+
+
